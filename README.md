@@ -27,7 +27,9 @@ CogOS 把这一条主线落成四层认知（S0–S3）、五个相互咬合的�
 - **学了凭什么不变坏？** 每个候选技能必须通过**四条件注册门**（隐藏集提升、旧任务不回归、安全零违例、影子模式胜出）才能进入注册表；准入、回滚、S0 否决与路由全部写入不可抵赖的哈希链账本，可审计、可回滚、可交换。
 - **怎么落到真实机器和其他智能体上？** 思考模型 1–2 Hz 不可能直接指挥 100–1000 Hz 的电机：CogOS 让 S2 只发目标、技能调用与终止判据，S0 硬实时层绕开所有模型并拥有硬否决权；技能用本体无关 IR 描述，可编译到机械臂 / GUI / 子智能体；技能增量只有投影到旧任务特征的正交补空间才精确零回退，代价是可塑容量受限。
 
-本文档与全部设计文档均自包含，不依赖任何外部讨论记录。详细论证见 **[docs/architecture.md](docs/architecture.md)**（白皮书）与 **[docs/propositions.md](docs/propositions.md)**（T1–T7 形式化命题、证明梗概与实验对照）。
+**设计理念（八条，详见 [docs/design-philosophy.md](docs/design-philosophy.md)）**：验证器先于学习器 · 准入是统计控制不是开关 · 时间尺度分离且安全不可学习 · 稀缺驱动认知 · 零回退是条件契约 · 技能是工件而记忆不出设备 · 账本即宪法 · 渐进自主（L0 执行 → L1 校准 → **L2 门控自注册（当前验证等级）** → L3 开放域自进化 → L4 自设课程）。
+
+本文档与全部设计文档均自包含，不依赖任何外部讨论记录。详细论证见 **[docs/design-philosophy.md](docs/design-philosophy.md)**（设计哲学）、**[docs/architecture.md](docs/architecture.md)**（白皮书）与 **[docs/propositions.md](docs/propositions.md)**（T1–T7 形式化命题、证明梗概与实验对照）。
 
 ---
 
@@ -180,6 +182,7 @@ cog-os/
 ├── results/                # 实验结果 JSON（summary.json 为总汇）
 ├── figures/                # 实验图（由实验脚本生成）
 ├── docs/
+│   ├── design-philosophy.md # 设计哲学：第一性原理、八条原则、自主性分级 L0–L4
 │   ├── architecture.md     # 架构白皮书
 │   ├── propositions.md     # T1–T7 形式化命题与证明梗概
 │   ├── feasibility-report.md # 可行性校验报告

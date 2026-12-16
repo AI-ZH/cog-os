@@ -17,6 +17,10 @@ An offline agent can only keep improving without external signals if three preco
 
 Core package is **pure Python standard library** (the optional `cogos.memory` module and the `experiments/` suite need NumPy/Matplotlib). 63 pytest unit tests, 8 reproducible experiments, all CPU-only and deterministic.
 
+## Design philosophy in one paragraph
+
+**Verifiable autonomy**: an agent may rewrite its own capabilities only inside verifiable, rollback-able boundaries. Eight principles: verifier before learner; admission as statistical control (error budget alpha, full-gate false approval ≈ alpha²); temporal separation with unlearnable safety (S0 vetoes every model); scarcity-driven cognition; conditional non-interference (zero-regression only on the protected subspace); capabilities travel as audited artifacts while memories stay on-device; the ledger is the constitution; and graduated autonomy L0 (execute) → L1 (calibrate) → **L2 (gated self-registration, the level validated here)** → L3 (open-domain self-evolution) → L4 (self-set goals). See [docs/design-philosophy.md](docs/design-philosophy.md) (Chinese).
+
 ## Architecture at a glance
 
 - **Runtime plane (S0–S3)**: S0 hard-real-time safety with veto and bypass of every model → predictive-surprise eventization (trend predictor + online Gaussian NLL, default threshold 4.5) → 7-slot global workspace with EDF schedulability bound (U = ΣC/T ≤ 1) → S1 resident skill pool → S2 thinking model woken by events → S3 offline dream workshop in idle windows.

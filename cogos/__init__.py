@@ -6,7 +6,7 @@ NumPy; everything else runs on a fully offline machine with no third-party
 packages.
 """
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 from .events import EventPacket, EventPipeline, PredictiveEventizer, RingBuffer
 from .workspace import AttentionScheduler, GlobalWorkspace, PeriodicTask, WorkspaceSlot

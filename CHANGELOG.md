@@ -2,6 +2,17 @@
 
 All notable changes to CogOS are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [0.1.2] — 2026-12-16
+
+### Added
+
+- **`docs/design-philosophy.md`** — the project's design philosophy: first-principles analysis of the offline "verification deficit", three closed loops (experience / verification / governance), eight design principles P1–P8, graduated autonomy ladder L0–L4 (this repo validates L2: gated self-registration), key trade-offs, anti-patterns, a falsifiable agenda and a six-question checklist for new learning mechanisms.
+- README / README_EN / architecture / roadmap / CONTRIBUTING cross-linked to the philosophy document; roadmap stages mapped to autonomy levels and principles.
+
+### Changed
+
+- `docs/architecture.md`: §0.4 principle summary added; T3 and T7 summary rows synced with the v0.1.1 calibration and DP-oracle results.
+
 ## [0.1.1] — 2026-12-16
 
 Audit release: fixes found by an internal review of theoretical rigor, practicality and novelty (full report: [`docs/audit-report.md`](docs/audit-report.md)).

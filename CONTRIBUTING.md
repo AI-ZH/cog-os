@@ -30,6 +30,17 @@ python3 experiments/check_reproducible.py --baseline /tmp/baseline_results --cur
 
 建议格式：`feat(gate): ...` / `fix(router): ...` / `exp(phase): ...` / `docs: ...`，正文说明动机与验证方式。
 
+## 新增学习机制前的六个问题
+
+任何会自动改变系统行为的模块，PR 描述里请先回答（详见 [`docs/design-philosophy.md`](docs/design-philosophy.md) §9）：
+
+1. 验证器是什么？\((a,b)\) 怎么测？
+2. 准入条件是什么？误批准上界与功效各是多少？
+3. 旧任务怎么保护？回退怎么测？
+4. 失败怎么回滚？账本记哪些事件？
+5. 资源预算多少？会不会阻塞 S0/S1 的截止期？
+6. 对应哪一级自主性（L0–L4）？谁批准？
+
 ## 行为准则
 
 对事不对人；对结论保持怀疑，对证据保持尊重；不夸大未验证的结论。
