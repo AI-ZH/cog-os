@@ -34,7 +34,7 @@ python experiments/run_all.py  # 全部实验 + 图 + results/summary.json
 
 ## 2. T1：相变阈值（`experiments/exp_phase_transition.py`）
 
-![phase transition](../figures/phase_transition.png)
+![phase transition](../figures/phase_transition.svg)
 
 模型：每轮生成 \(M=64\) 个候选，正确概率为 \(q_t\)；\(k\) 个独立验证器，正确候选以 \(a=0.9\) 被接受、错误候选以 \(b=0.3\) 被接受；一致通过才进入训练池；经验精确率 \(\hat P_t\) 驱动 \(q_{t+1}=q_t+\eta(2\hat P_t-1)\)，\(\eta=0.05\)，300 轮，40 种子。
 
@@ -78,7 +78,7 @@ python experiments/run_all.py  # 全部实验 + 图 + results/summary.json
 
 ## 4. T3：注册门的四条件（`experiments/exp_registration_gate.py`）
 
-![registration gate](../figures/registration_gate.png)
+![registration gate](../figures/registration_gate.svg)
 
 候选流构成：55% good（真实成功率 0.75）、25% neutral（0.55）、12% harmful（0.38 且在旧任务上掉 15 个点）、8% unsafe（准确率高但安全用例违例）。基线能力 0.55。每候选：80 例配对隐藏集、50 例旧任务回归集、90 次影子试验、5 个安全用例。
 
@@ -100,7 +100,7 @@ python experiments/run_all.py  # 全部实验 + 图 + results/summary.json
 
 ### 5.1 约束路由（`experiments/exp_router.py`）
 
-![router](../figures/router.png)
+![router](../figures/router.svg)
 
 | 策略 | 平均净效用 | 违约率 | 不可逆高风险执行率 | 弃权率 | 执行成功率 |
 |---|---|---|---|---|---|
@@ -113,7 +113,7 @@ python experiments/run_all.py  # 全部实验 + 图 + results/summary.json
 
 ### 5.2 三速权重（`experiments/exp_three_speed.py`）
 
-![three speed](../figures/three_speed.png)
+![three speed](../figures/three_speed.svg)
 
 | 指标（10 种子均值 ± 标准差） | 数值 |
 |---|---|
@@ -143,7 +143,7 @@ python experiments/run_all.py  # 全部实验 + 图 + results/summary.json
 
 ### 5.4 自主课程（`experiments/exp_curriculum.py`）
 
-![curriculum](../figures/curriculum.png)
+![curriculum](../figures/curriculum.svg)
 
 | 预算 | 边际收益/成本 | 进度优先 | 均匀 | 随机（25 种子） |
 |---|---|---|---|---|
@@ -156,7 +156,7 @@ python experiments/run_all.py  # 全部实验 + 图 + results/summary.json
 
 ### 5.5 事件化压缩（`experiments/exp_event_compression.py`）
 
-![event compression](../figures/event_compression.png)
+![event compression](../figures/event_compression.svg)
 
 20,000 帧（30 fps）平滑漂移 + 高斯噪声（\(\sigma=0.05\)）+ 15 个随机单帧异常：
 

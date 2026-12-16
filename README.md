@@ -97,8 +97,8 @@ flowchart TB
 | 支撑 B | 哈希链账本 + 门 + 签名占位 | 篡改任意历史即断链；未过门注册抛 `PermissionError` |
 | 支撑 C | 本体无关 IR 编译 | 同一 IR 编译到机械臂 / GUI / 子智能体三套原语并通过契约校验 |
 
-![phase transition](figures/phase_transition.png)
-![registration gate](figures/registration_gate.png)
+![phase transition](figures/phase_transition.svg)
+![registration gate](figures/registration_gate.svg)
 
 ### 校验中发现并修正的设计
 

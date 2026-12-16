@@ -32,9 +32,15 @@ def _to_python(o: Any) -> Any:
 
 
 def save_figure(fig: Any, name: str) -> Path:
+    """Save a raster PNG plus a deterministic vector SVG (stored as text so it travels with the repo)."""
+    import matplotlib as mpl
+
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     path = FIGURES_DIR / name
     fig.savefig(path, dpi=140, bbox_inches="tight")
+    if path.suffix == ".png":
+        with mpl.rc_context({"svg.hashsalt": "cogos"}):
+            fig.savefig(path.with_suffix(".svg"), bbox_inches="tight", metadata={"Date": None})
     return path
 
 
