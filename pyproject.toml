@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cogos"
+version = "0.1.0"
+description = "CogOS — a cognitive operating system for verifier-gated offline self-evolution of super-agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AI-ZH (ZiHao Wu)" }]
+keywords = ["agent-architecture", "offline-learning", "self-evolution", "cognitive-architecture", "robotics", "verification-gate"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+experiments = ["numpy>=1.24", "matplotlib>=3.7"]
+dev = ["pytest>=7.0", "numpy>=1.24", "matplotlib>=3.7"]
+
+[project.scripts]
+cogos-demo = "cogos.demo:run_demo"
+
+[tool.setuptools.packages.find]
+include = ["cogos*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

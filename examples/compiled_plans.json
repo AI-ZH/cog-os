@@ -1,0 +1,201 @@
+{
+  "arm": {
+    "embodiment": "arm",
+    "skill": "put_cup_on_coaster",
+    "steps": [
+      {
+        "op": "locate",
+        "args": {
+          "role": "cup"
+        }
+      },
+      {
+        "op": "reach",
+        "args": {
+          "role": "cup"
+        }
+      },
+      {
+        "op": "grasp",
+        "args": {
+          "role": "cup"
+        }
+      },
+      {
+        "op": "lift",
+        "args": {
+          "role": "cup"
+        }
+      },
+      {
+        "op": "transport",
+        "args": {
+          "role": "cup",
+          "to": "coaster"
+        }
+      },
+      {
+        "op": "release",
+        "args": {
+          "role": "cup",
+          "at": "coaster"
+        }
+      },
+      {
+        "op": "retract",
+        "args": {}
+      },
+      {
+        "op": "verify",
+        "args": {
+          "evidence": "grasp_sensor:holding"
+        }
+      },
+      {
+        "op": "verify",
+        "args": {
+          "evidence": "vision:cup_on_coaster"
+        }
+      }
+    ],
+    "evidence": [
+      "grasp_sensor:holding",
+      "vision:cup_on_coaster"
+    ],
+    "recovery": [
+      {
+        "on": "not_grasped",
+        "action": "retry_grasp",
+        "max_retries": 2
+      }
+    ]
+  },
+  "gui": {
+    "embodiment": "gui",
+    "skill": "put_cup_on_coaster",
+    "steps": [
+      {
+        "op": "find_element",
+        "args": {
+          "role": "cup"
+        }
+      },
+      {
+        "op": "click",
+        "args": {
+          "role": "cup"
+        }
+      },
+      {
+        "op": "drag",
+        "args": {
+          "role": "cup",
+          "to": "coaster"
+        }
+      },
+      {
+        "op": "wait_for",
+        "args": {
+          "evidence": "grasp_sensor:holding"
+        }
+      },
+      {
+        "op": "verify",
+        "args": {
+          "evidence": "grasp_sensor:holding"
+        }
+      },
+      {
+        "op": "wait_for",
+        "args": {
+          "evidence": "vision:cup_on_coaster"
+        }
+      },
+      {
+        "op": "verify",
+        "args": {
+          "evidence": "vision:cup_on_coaster"
+        }
+      }
+    ],
+    "evidence": [
+      "grasp_sensor:holding",
+      "vision:cup_on_coaster"
+    ],
+    "recovery": [
+      {
+        "on": "not_grasped",
+        "action": "retry_grasp",
+        "max_retries": 2
+      }
+    ]
+  },
+  "subagent": {
+    "embodiment": "subagent",
+    "skill": "put_cup_on_coaster",
+    "steps": [
+      {
+        "op": "delegate",
+        "args": {
+          "goal": "把杯子放到杯垫上",
+          "objects": [
+            {
+              "role": "cup",
+              "type": "manipulable",
+              "relation": "on(table)"
+            },
+            {
+              "role": "coaster",
+              "type": "receptacle",
+              "relation": "on(table)"
+            }
+          ],
+          "constraints": [
+            "do_not_break_cup"
+          ],
+          "params": {}
+        }
+      },
+      {
+        "op": "collect",
+        "args": {
+          "expect": [
+            "grasp_sensor:holding",
+            "vision:cup_on_coaster"
+          ]
+        }
+      },
+      {
+        "op": "verify",
+        "args": {
+          "evidence": "grasp_sensor:holding"
+        }
+      },
+      {
+        "op": "verify",
+        "args": {
+          "evidence": "vision:cup_on_coaster"
+        }
+      },
+      {
+        "op": "fallback",
+        "args": {
+          "on": "not_grasped",
+          "action": "retry_grasp",
+          "max_retries": 2
+        }
+      }
+    ],
+    "evidence": [
+      "grasp_sensor:holding",
+      "vision:cup_on_coaster"
+    ],
+    "recovery": [
+      {
+        "on": "not_grasped",
+        "action": "retry_grasp",
+        "max_retries": 2
+      }
+    ]
+  }
+}

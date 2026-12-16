@@ -1,0 +1,36 @@
+{
+  "name": "put_cup_on_coaster",
+  "goal": "把杯子放到杯垫上",
+  "objects": [
+    {
+      "role": "cup",
+      "type": "manipulable",
+      "relation": "on(table)"
+    },
+    {
+      "role": "coaster",
+      "type": "receptacle",
+      "relation": "on(table)"
+    }
+  ],
+  "preconditions": [
+    "gripper_empty",
+    "cup_visible"
+  ],
+  "completion_evidence": [
+    "grasp_sensor:holding",
+    "vision:cup_on_coaster"
+  ],
+  "recovery": [
+    {
+      "on": "not_grasped",
+      "action": "retry_grasp",
+      "max_retries": 2
+    }
+  ],
+  "constraints": [
+    "do_not_break_cup"
+  ],
+  "params": {},
+  "metadata": {}
+}

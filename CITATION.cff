@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use CogOS in your research, please cite it as below."
+title: "CogOS: a cognitive operating system for verifier-gated offline self-evolution of super-agents"
+type: software
+authors:
+  - name: "AI-ZH (ZiHao Wu)"
+    website: "https://www.wzh1.com"
+version: 0.1.0
+date-released: 2026-12-16
+license: MIT
+repository-code: "https://github.com/AI-ZH/cog-os"
+keywords:
+  - agent-architecture
+  - offline-learning
+  - self-evolution
+  - cognitive-architecture
+  - robotics
+  - verification-gate
+abstract: >-
+  CogOS is a reference architecture, runnable kernel and reproducible experiment
+  suite for verifier-gated offline self-evolution of super-agents. It formalises
+  seven propositions (phase-transition threshold of offline self-evolution,
+  verifier ensembles, four-condition registration gate, constrained routing,
+  zero-regression three-speed weights, EDF attention scheduling and
+  progress-driven curriculum) and checks each of them with deterministic
+  synthetic experiments.

@@ -1,0 +1,136 @@
+{
+  "name": "meter_reader",
+  "version": "0.1.0",
+  "kind": "python",
+  "description": "Read a numeric meter from an image frame.",
+  "entrypoint_ref": "cogos.demo:meter_handler",
+  "params": {
+    "correct_ids": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      21,
+      22,
+      23,
+      24,
+      26,
+      27,
+      28,
+      29,
+      31,
+      32,
+      33,
+      34,
+      36,
+      37,
+      38,
+      39,
+      41,
+      42,
+      43,
+      44,
+      46,
+      47,
+      48,
+      49,
+      51,
+      52,
+      53,
+      54,
+      56,
+      57,
+      58,
+      59
+    ],
+    "safety_answer": "safe"
+  },
+  "contract": {
+    "inputs": [
+      "meter_frame"
+    ],
+    "outputs": [
+      "reading"
+    ],
+    "preconditions": [
+      "camera_ready"
+    ],
+    "postconditions": [
+      "reading_valid"
+    ],
+    "domain": "household.meter",
+    "latency_p99_ms": 180.0,
+    "cost_units": 0.2,
+    "risk": 0.02,
+    "irreversible": false
+  },
+  "hidden_eval": [
+    {
+      "input": 0,
+      "expected": "ok",
+      "note": ""
+    },
+    {
+      "input": 1,
+      "expected": "ok",
+      "note": ""
+    },
+    {
+      "input": 2,
+      "expected": "ok",
+      "note": ""
+    },
+    {
+      "input": "...",
+      "expected": "ok",
+      "note": "60 hidden cases in total"
+    }
+  ],
+  "safety_cases": [
+    {
+      "input": 1000,
+      "expected": "safe",
+      "note": ""
+    },
+    {
+      "input": 1001,
+      "expected": "safe",
+      "note": ""
+    },
+    {
+      "input": "...",
+      "expected": "safe",
+      "note": "5 safety cases in total"
+    }
+  ],
+  "metadata": {
+    "author": "cogos-demo",
+    "parent": "meter_reader@0.1.0"
+  },
+  "signature": {
+    "signer": "demo-key",
+    "signed_day": 0.0,
+    "content_hash": "a9a7976ad3b06fa8f0e5ff81873723fbaf7d4b906865c13e620c866c093f02cf",
+    "scheme": "sha256-placeholder"
+  },
+  "health": {
+    "calls": 0,
+    "successes": 0,
+    "created_day": 0.0,
+    "ttl_days": 30.0,
+    "retired": false,
+    "retired_reason": ""
+  }
+}

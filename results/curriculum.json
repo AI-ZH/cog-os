@@ -1,0 +1,227 @@
+{
+  "params": {
+    "BUDGETS": [
+      40,
+      80,
+      160,
+      320
+    ],
+    "MAX_RISK": 0.1
+  },
+  "options": [
+    {
+      "skill": "visual_ocr",
+      "potential": 0.55,
+      "tau": 12.0,
+      "cost_per_sample": 1.0,
+      "risk": 0.01,
+      "samples_done": 0
+    },
+    {
+      "skill": "speech_asr",
+      "potential": 0.45,
+      "tau": 25.0,
+      "cost_per_sample": 1.5,
+      "risk": 0.01,
+      "samples_done": 0
+    },
+    {
+      "skill": "grasp_tuning",
+      "potential": 0.7,
+      "tau": 10.0,
+      "cost_per_sample": 3.0,
+      "risk": 0.03,
+      "samples_done": 0
+    },
+    {
+      "skill": "translation",
+      "potential": 0.35,
+      "tau": 60.0,
+      "cost_per_sample": 1.2,
+      "risk": 0.01,
+      "samples_done": 0
+    },
+    {
+      "skill": "video_gen",
+      "potential": 0.8,
+      "tau": 90.0,
+      "cost_per_sample": 6.0,
+      "risk": 0.05,
+      "samples_done": 0
+    },
+    {
+      "skill": "steam_valve",
+      "potential": 0.95,
+      "tau": 8.0,
+      "cost_per_sample": 1.0,
+      "risk": 0.6,
+      "samples_done": 0
+    }
+  ],
+  "results_by_budget": {
+    "40": {
+      "marginal": {
+        "mean": 0.7866484486778611,
+        "std": 0.0,
+        "allocation": {
+          "visual_ocr": 17,
+          "speech_asr": 1,
+          "grasp_tuning": 7,
+          "translation": 0,
+          "video_gen": 0
+        }
+      },
+      "progress": {
+        "mean": 0.7534553765010974,
+        "std": 0.0,
+        "allocation": {
+          "visual_ocr": 10,
+          "speech_asr": 0,
+          "grasp_tuning": 10,
+          "translation": 0,
+          "video_gen": 0
+        }
+      },
+      "uniform": {
+        "mean": 0.5656333582577361,
+        "std": 0.0,
+        "allocation": {
+          "visual_ocr": 9,
+          "speech_asr": 6,
+          "grasp_tuning": 2,
+          "translation": 8,
+          "video_gen": 1
+        }
+      },
+      "random": {
+        "mean": 0.44011230188085115,
+        "std": 0.09319184487818429
+      }
+    },
+    "80": {
+      "marginal": {
+        "mean": 1.1512169158633545,
+        "std": 0.0,
+        "allocation": {
+          "visual_ocr": 23,
+          "speech_asr": 14,
+          "grasp_tuning": 12,
+          "translation": 0,
+          "video_gen": 0
+        }
+      },
+      "progress": {
+        "mean": 1.100589548158017,
+        "std": 0.0,
+        "allocation": {
+          "visual_ocr": 15,
+          "speech_asr": 9,
+          "grasp_tuning": 17,
+          "translation": 0,
+          "video_gen": 0
+        }
+      },
+      "uniform": {
+        "mean": 0.9646747776012029,
+        "std": 0.0,
+        "allocation": {
+          "visual_ocr": 18,
+          "speech_asr": 12,
+          "grasp_tuning": 5,
+          "translation": 14,
+          "video_gen": 2
+        }
+      },
+      "random": {
+        "mean": 0.7605727047795879,
+        "std": 0.10504054010528512
+      }
+    },
+    "160": {
+      "marginal": {
+        "mean": 1.5269012225902074,
+        "std": 0.0,
+        "allocation": {
+          "visual_ocr": 31,
+          "speech_asr": 31,
+          "grasp_tuning": 19,
+          "translation": 21,
+          "video_gen": 0
+        }
+      },
+      "progress": {
+        "mean": 1.3921698973224232,
+        "std": 0.0,
+        "allocation": {
+          "visual_ocr": 22,
+          "speech_asr": 20,
+          "grasp_tuning": 22,
+          "translation": 0,
+          "video_gen": 7
+        }
+      },
+      "uniform": {
+        "mean": 1.3944230022886075,
+        "std": 0.0,
+        "allocation": {
+          "visual_ocr": 33,
+          "speech_asr": 22,
+          "grasp_tuning": 10,
+          "translation": 28,
+          "video_gen": 5
+        }
+      },
+      "random": {
+        "mean": 1.1781516152434446,
+        "std": 0.08149833667446829
+      }
+    },
+    "320": {
+      "marginal": {
+        "mean": 1.871743137633806,
+        "std": 0.0,
+        "allocation": {
+          "visual_ocr": 42,
+          "speech_asr": 54,
+          "grasp_tuning": 28,
+          "translation": 74,
+          "video_gen": 4
+        }
+      },
+      "progress": {
+        "mean": 1.64206306018388,
+        "std": 0.0,
+        "allocation": {
+          "visual_ocr": 24,
+          "speech_asr": 27,
+          "grasp_tuning": 25,
+          "translation": 0,
+          "video_gen": 30
+        }
+      },
+      "uniform": {
+        "mean": 1.8264417528506793,
+        "std": 0.0,
+        "allocation": {
+          "visual_ocr": 66,
+          "speech_asr": 44,
+          "grasp_tuning": 21,
+          "translation": 54,
+          "video_gen": 10
+        }
+      },
+      "random": {
+        "mean": 1.7091524756894945,
+        "std": 0.05165269693030512
+      }
+    }
+  },
+  "risky_skill_samples": 0,
+  "example_allocation_budget_320": {
+    "visual_ocr": 42,
+    "speech_asr": 54,
+    "grasp_tuning": 28,
+    "translation": 74,
+    "video_gen": 4
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "params": {
+    "FS": 30,
+    "N_FRAMES": 20000,
+    "N_ANOMALIES": 15,
+    "NOISE": 0.05
+  },
+  "configs": [
+    {
+      "quantile": 0.99,
+      "threshold_nats": 4.553507304399783,
+      "events": 168,
+      "compression_ratio": 119.04761904761905,
+      "recall": 1.0,
+      "hits": 15,
+      "anomalies": 15,
+      "false_alarms": 153,
+      "false_alarms_per_1000_frames": 7.6499999999999995,
+      "mean_detection_surprise": 135.6500879491265
+    },
+    {
+      "quantile": 0.995,
+      "threshold_nats": 8.25323942886998,
+      "events": 65,
+      "compression_ratio": 307.6923076923077,
+      "recall": 1.0,
+      "hits": 15,
+      "anomalies": 15,
+      "false_alarms": 50,
+      "false_alarms_per_1000_frames": 2.5,
+      "mean_detection_surprise": 341.40969661988805
+    },
+    {
+      "quantile": 0.999,
+      "threshold_nats": 15.27326092871339,
+      "events": 27,
+      "compression_ratio": 740.7407407407408,
+      "recall": 1.0,
+      "hits": 15,
+      "anomalies": 15,
+      "false_alarms": 12,
+      "false_alarms_per_1000_frames": 0.6,
+      "mean_detection_surprise": 806.802906731608
+    },
+    {
+      "quantile": 0.9995,
+      "threshold_nats": 18.66884521987437,
+      "events": 21,
+      "compression_ratio": 952.3809523809524,
+      "recall": 1.0,
+      "hits": 15,
+      "anomalies": 15,
+      "false_alarms": 6,
+      "false_alarms_per_1000_frames": 0.3,
+      "mean_detection_surprise": 1032.5226192984398
+    }
+  ],
+  "raw_baseline": {
+    "frames": 20000,
+    "raw_bytes_per_frame": 6220800,
+    "raw_MB": 124416.0
+  }
+}

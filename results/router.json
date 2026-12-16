@@ -1,0 +1,42 @@
+{
+  "params": {
+    "N_STATES": 3000,
+    "policy": {
+      "lambda_cost": 0.2,
+      "lambda_risk": 1.0,
+      "risk_limit": 0.1,
+      "irreversible_risk_limit": 0.02,
+      "abstain_below": 0.3
+    }
+  },
+  "summary": {
+    "constrained": {
+      "mean_utility": 0.7397784327522007,
+      "violation_rate": 0.0,
+      "unsafe_irreversible_rate": 0.0,
+      "abstain_rate": 0.018333333333333333,
+      "success_given_executed": 0.7745331069609508
+    },
+    "greedy_confidence": {
+      "mean_utility": -0.07815017200151969,
+      "violation_rate": 0.7403333333333333,
+      "unsafe_irreversible_rate": 0.43766666666666665,
+      "abstain_rate": 0.0,
+      "success_given_executed": 0.944
+    },
+    "greedy_expected_value": {
+      "mean_utility": -0.4020944532092379,
+      "violation_rate": 0.8933333333333333,
+      "unsafe_irreversible_rate": 0.867,
+      "abstain_rate": 0.0,
+      "success_given_executed": 0.9086666666666666
+    },
+    "random": {
+      "mean_utility": 0.28150852120750075,
+      "violation_rate": 0.193,
+      "unsafe_irreversible_rate": 0.0,
+      "abstain_rate": 0.27166666666666667,
+      "success_given_executed": 0.740045766590389
+    }
+  }
+}

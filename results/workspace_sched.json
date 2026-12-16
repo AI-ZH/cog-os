@@ -1,0 +1,58 @@
+{
+  "params": {
+    "N_SETS": 300,
+    "HORIZON": 400
+  },
+  "utilization_buckets": {
+    "0.0-0.5": {
+      "count": 20,
+      "with_miss": 0,
+      "miss_fraction": 0.0,
+      "mean_misses": 0.0
+    },
+    "0.5-0.9": {
+      "count": 82,
+      "with_miss": 0,
+      "miss_fraction": 0.0,
+      "mean_misses": 0.0
+    },
+    "0.9-1.0": {
+      "count": 14,
+      "with_miss": 0,
+      "miss_fraction": 0.0,
+      "mean_misses": 0.0
+    },
+    "1.0-1.3": {
+      "count": 61,
+      "with_miss": 49,
+      "miss_fraction": 0.8032786885245902,
+      "mean_misses": 26.049180327868854
+    },
+    "1.3-99.0": {
+      "count": 123,
+      "with_miss": 123,
+      "miss_fraction": 1.0,
+      "mean_misses": 98.21138211382114
+    }
+  },
+  "workspace_retention_unique_keys": {
+    "exact_top7": true,
+    "overlap": 7,
+    "stats": {
+      "writes": 2000,
+      "evictions": 34,
+      "rejected": 1959,
+      "expiries": 0
+    }
+  },
+  "workspace_retention_repeated_keys": {
+    "exact_top7": false,
+    "overlap": 6,
+    "stats": {
+      "writes": 2000,
+      "evictions": 216,
+      "rejected": 1713,
+      "expiries": 0
+    }
+  }
+}

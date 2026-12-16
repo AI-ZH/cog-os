@@ -1,0 +1,43 @@
+{
+  "params": {
+    "N_CANDIDATES": 200,
+    "SEEDS": 40,
+    "N_HIDDEN": 80,
+    "N_REG": 50,
+    "N_SHADOW": 90,
+    "P_BASE": 0.55,
+    "P_OLD": 0.8
+  },
+  "summary": {
+    "no_gate": {
+      "accept_rate_mean": 1.0,
+      "deployed_harmful_mean": 24.1,
+      "deployed_unsafe_mean": 16.675,
+      "deployed_neutral_mean": 49.875,
+      "final_capability_mean": 0.66275,
+      "final_capability_std": 0.1323629007690599,
+      "final_capability_min": 0.38,
+      "mean_capability_over_stream": 0.6533557213930349
+    },
+    "hidden_only": {
+      "accept_rate_mean": 0.7055,
+      "deployed_harmful_mean": 0.0,
+      "deployed_unsafe_mean": 16.65,
+      "deployed_neutral_mean": 15.2,
+      "final_capability_mean": 0.723,
+      "final_capability_std": 0.06565820588471785,
+      "final_capability_min": 0.55,
+      "mean_capability_over_stream": 0.7243606965174129
+    },
+    "cogos_gate": {
+      "accept_rate_mean": 0.452875,
+      "deployed_harmful_mean": 0.0,
+      "deployed_unsafe_mean": 0.0,
+      "deployed_neutral_mean": 0.0,
+      "final_capability_mean": 0.75,
+      "final_capability_std": 0.0,
+      "final_capability_min": 0.75,
+      "mean_capability_over_stream": 0.7479601990049751
+    }
+  }
+}
