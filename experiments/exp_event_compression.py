@@ -1,4 +1,4 @@
-"""T4 — Predictive-surprise event compression on a synthetic sensor stream.
+"""Supporting A — Predictive-surprise event compression on a synthetic sensor stream.
 
 A 20,000-frame stream (30 fps, ~11 minutes) of a slowly drifting sensor with
 Gaussian noise and 15 injected single-frame anomalies.  A Holt predictor with

@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "AI-ZH (ZiHao Wu)"
     website: "https://www.wzh1.com"
-version: 0.1.0
+version: 0.1.1
 date-released: 2026-12-16
 license: MIT
 repository-code: "https://github.com/AI-ZH/cog-os"

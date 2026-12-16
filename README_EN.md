@@ -11,7 +11,7 @@
 
 An offline agent can only keep improving without external signals if three preconditions hold: (1) it has a verifier whose precision can be measured, (2) every learned skill must pass a statistically controlled registration gate, and (3) every decision is recorded in a tamper-evident ledger. Everything else — architecture, routing, three-speed weights, offline "dream" training, curriculum — is built around and subordinated to these three.
 
-Core package is **pure Python standard library** (the optional `cogos.memory` module and the `experiments/` suite need NumPy/Matplotlib). 53 pytest unit tests, 7 reproducible experiments, all CPU-only and deterministic.
+Core package is **pure Python standard library** (the optional `cogos.memory` module and the `experiments/` suite need NumPy/Matplotlib). 63 pytest unit tests, 8 reproducible experiments, all CPU-only and deterministic.
 
 ## Architecture at a glance
 
@@ -42,7 +42,7 @@ Full report (Chinese): [docs/feasibility-report.md](docs/feasibility-report.md).
 git clone https://github.com/AI-ZH/cog-os.git && cd cog-os
 
 python3 -m cogos.demo          # end-to-end offline demo, stdlib only
-pip install pytest && python3 -m pytest   # 53 tests
+pip install pytest && python3 -m pytest   # 63 tests
 pip install -e ".[dev]" && python3 experiments/run_all.py --verbose  # all experiments + figures
 ```
 

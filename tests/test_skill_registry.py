@@ -90,3 +90,32 @@ def test_health_reliability_and_calls():
     assert h.reliability == pytest.approx((2 + 1) / (3 + 2))
     with pytest.raises(KeyError):
         reg.record_call("missing", True)
+
+
+def test_registry_integrity_detects_post_registration_tampering():
+    reg = SkillRegistry()
+    art = make_artifact()
+    reg.register(art, bootstrap_approval(art))
+    assert reg.verify_integrity()
+    art.params["ok"] = [9]  # in-memory mutation after admission
+    assert not reg.verify_integrity()
+
+
+def test_registry_json_roundtrip_and_attach_handler(tmp_path):
+    reg = SkillRegistry()
+    art = make_artifact()
+    reg.register(art, bootstrap_approval(art))
+    reg.record_call("ocr", True)
+    path = tmp_path / "registry.json"
+    reg.save(str(path))
+
+    loaded = SkillRegistry.load(str(path))
+    assert loaded.verify_integrity()
+    assert loaded.active("ocr").version == "1.0.0"
+    assert loaded.active("ocr").health.calls == 1
+    assert loaded.to_dict() == reg.to_dict()
+    # handlers are runtime bindings, not part of content: re-attach after load
+    def handler(x, params):
+        return "ok" if x in params["ok"] else "bad"
+    restored = loaded.attach_handler("ocr", handler)
+    assert restored.invoke(1) == "ok" and restored.verify_signature()

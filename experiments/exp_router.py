@@ -1,4 +1,4 @@
-"""T3 — Risk/deadline-constrained routing vs myopic routing baselines.
+"""T4 — Risk/deadline-constrained routing vs myopic routing baselines.
 
 Each of 3000 synthetic decision states offers four candidate skills with
 different calibrated success probability, latency, cost, risk and

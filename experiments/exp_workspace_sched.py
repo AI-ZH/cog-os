@@ -1,4 +1,4 @@
-"""T5 — Attention schedulability: EDF utilization bound and workspace eviction.
+"""T6 — Attention schedulability: EDF utilization bound and workspace eviction.
 
 Part A: sample 300 random periodic attention task sets (2-5 tasks, periods in
 {4,8,16,32}) and simulate preemptive EDF for 400 ticks.  Verify the classical

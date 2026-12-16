@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from cogos.curriculum import LearningOption, plan_budget, total_gain  # noqa: E402
+from cogos.curriculum import LearningOption, optimal_allocation, plan_budget, total_gain  # noqa: E402
 from experiments._common import format_table, save_figure, save_json  # noqa: E402
 
 OPTIONS = [
@@ -49,12 +49,17 @@ def main() -> dict:
             else:
                 alloc = plan_budget(OPTIONS, budget, max_risk=MAX_RISK, rule=rule)
                 per_rule[rule] = {"mean": total_gain(OPTIONS, alloc), "std": 0.0, "allocation": alloc}
+        opt_gain, opt_alloc = optimal_allocation(OPTIONS, budget, max_risk=MAX_RISK)
+        per_rule["optimal_exact"] = {"mean": opt_gain, "allocation": opt_alloc}
+        per_rule["marginal_gap_to_optimal"] = opt_gain - per_rule["marginal"]["mean"]
         results[str(budget)] = per_rule
         rows.append((budget,
                      f"{per_rule['marginal']['mean']:.3f}",
                      f"{per_rule['progress']['mean']:.3f}",
                      f"{per_rule['uniform']['mean']:.3f}",
-                     f"{per_rule['random']['mean']:.3f} ± {per_rule['random']['std']:.3f}"))
+                     f"{per_rule['random']['mean']:.3f} ± {per_rule['random']['std']:.3f}",
+                     f"{opt_gain:.3f}",
+                     f"{per_rule['marginal_gap_to_optimal']:.4f}"))
 
     # verify the risky skill never gets budget under the constraint
     alloc = plan_budget(OPTIONS, 320, max_risk=MAX_RISK, rule="marginal")
@@ -65,7 +70,7 @@ def main() -> dict:
               "results_by_budget": results, "risky_skill_samples": risky_alloc,
               "example_allocation_budget_320": alloc}
     save_json("curriculum", result)
-    print(format_table(["budget", "marginal (ours)", "progress", "uniform", "random"], rows))
+    print(format_table(["budget", "marginal (ours)", "progress", "uniform", "random", "optimal_exact", "ours-gap"], rows))
     print("risky skill allocated samples under r_max=0.10:", risky_alloc)
     print("marginal allocation @320:", alloc)
 

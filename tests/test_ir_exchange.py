@@ -116,3 +116,28 @@ def test_clip_and_aggregate_rule_deltas():
     # clipping still bounds the merged delta
     big = aggregate_rule_deltas([100.0, 0.0], [[0.0, 100.0]], max_norm=1.0)
     assert sum(x * x for x in big) <= 1.0 + 1e-9
+
+
+def test_audit_rejects_tampered_payload_under_old_hash():
+    pkg = good_package()
+    tampered = dict(pkg)
+    tampered["evaluations"] = dict(pkg["evaluations"], hidden_pass_rate=0.99)
+    res = audit_package(tampered)
+    assert not res.passed
+    assert any("does not match" in r for r in res.reasons)
+    # once the hash is recomputed the package is internally consistent again
+    tampered["content_hash"] = package_content_hash(tampered)
+    assert audit_package(tampered).passed
+
+
+def test_audit_handles_malformed_numeric_fields_without_crashing():
+    pkg = good_package()
+    pkg["evaluations"] = {"hidden_pass_rate": "not-a-number", "old_task_drop": "x",
+                          "hidden_cases": "z", "safety_violations": 0}
+    pkg["content_hash"] = package_content_hash(pkg)
+    res = audit_package(pkg)
+    assert not res.passed and len(res.reasons) >= 3
+    pkg2 = good_package()
+    pkg2["evaluations"] = ["not", "a", "dict"]
+    pkg2["content_hash"] = package_content_hash(pkg2)
+    assert not audit_package(pkg2).passed

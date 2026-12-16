@@ -92,3 +92,28 @@ def test_bootstrap_approval_hash_matches():
     art = SkillArtifact("s", "1").sign("k")
     a = bootstrap_approval(art)
     assert a.approved and a.artifact_hash == art.content_hash()
+
+
+from cogos.gate import mcnemar_one_sided_counts
+
+
+def test_mcnemar_counts_exact_and_large_n_no_overflow():
+    assert mcnemar_one_sided_counts(6, 0) == pytest.approx(1 / 64)
+    assert mcnemar_one_sided_counts(0, 0) == 1.0
+    # n = 1500 discordant pairs: must not raise OverflowError on float(2**n)
+    p = mcnemar_one_sided_counts(1200, 300)
+    assert 0.0 < p < 1e-30
+    with pytest.raises(ValueError):
+        mcnemar_one_sided_counts(-1, 3)
+
+
+def test_gate_input_validation():
+    gate = RegistrationGate(GateConfig(alpha=0.05, min_hidden_cases=8, min_shadow_trials=20))
+    with pytest.raises(ValueError):
+        gate.evaluate(_proposal(shadow_candidate_successes=31))
+    with pytest.raises(ValueError):
+        gate.evaluate(_proposal(shadow_baseline_successes=-1))
+    with pytest.raises(ValueError):
+        gate.evaluate(_proposal(safety_violations=6, safety_total=5))
+    with pytest.raises(ValueError):
+        two_proportion_z_test(5, 4, 1, 2)

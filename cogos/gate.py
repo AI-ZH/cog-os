@@ -26,6 +26,23 @@ def _rate(xs: Sequence[bool]) -> float:
     return sum(1 for x in xs if x) / len(xs) if xs else 0.0
 
 
+def mcnemar_one_sided_counts(b: int, c: int) -> float:
+    """Exact one-sided McNemar p-value from the two discordant counts.
+
+    ``b`` = candidate correct & baseline wrong, ``c`` = the reverse.
+    Under H0, b ~ Binomial(b + c, 1/2); we return P(B >= b).
+    Uses exact integer arithmetic before the final division so arbitrarily
+    large case counts do not overflow float conversion of ``2**n``.
+    """
+    if b < 0 or c < 0:
+        raise ValueError("discordant counts must be non-negative")
+    n = b + c
+    if n == 0:
+        return 1.0
+    numerator = sum(math.comb(n, k) for k in range(b, n + 1))
+    return min(1.0, numerator / (1 << n))
+
+
 def mcnemar_one_sided(candidate: Sequence[bool], baseline: Sequence[bool]) -> Tuple[float, int, int]:
     """Exact one-sided McNemar test for paired binary outcomes.
 
@@ -36,17 +53,19 @@ def mcnemar_one_sided(candidate: Sequence[bool], baseline: Sequence[bool]) -> Tu
         raise ValueError("paired outcomes must have equal length")
     b = sum(1 for c, o in zip(candidate, baseline) if c and not o)
     c = sum(1 for x, o in zip(candidate, baseline) if o and not x)
-    n = b + c
-    if n == 0:
-        return 1.0, 0, 0
-    tail = sum(math.comb(n, k) for k in range(b, n + 1)) / float(2**n)
-    return min(1.0, tail), b, c
+    return mcnemar_one_sided_counts(b, c), b, c
 
 
 def two_proportion_z_test(
     s1: int, n1: int, s0: int, n0: int
 ) -> Tuple[float, float]:
-    """One-sided two-proportion z-test (H1: p1 > p0).  Returns ``(p_value, z)``."""
+    """One-sided two-proportion z-test (H1: p1 > p0).  Returns ``(p_value, z)``.
+
+    Inputs are validated: ``0 <= s <= n`` for both samples.
+    """
+    for s, n in ((s1, n1), (s0, n0)):
+        if n < 0 or s < 0 or s > n:
+            raise ValueError(f"invalid binomial counts: successes={s}, trials={n}")
     if n1 <= 0 or n0 <= 0:
         return 1.0, 0.0
     p1 = s1 / n1
@@ -134,6 +153,17 @@ class RegistrationGate:
     def evaluate(self, proposal: GateProposal, now: float = 0.0) -> GateDecision:
         cfg = self.config
         checks: Dict[str, CheckResult] = {}
+
+        if proposal.safety_total < 0 or not (0 <= proposal.safety_violations <= max(0, proposal.safety_total)):
+            raise ValueError(
+                f"invalid safety counts: violations={proposal.safety_violations}, total={proposal.safety_total}"
+            )
+        for label, s, n in (
+            ("shadow_candidate", proposal.shadow_candidate_successes, proposal.shadow_candidate_trials),
+            ("shadow_baseline", proposal.shadow_baseline_successes, proposal.shadow_baseline_trials),
+        ):
+            if n < 0 or s < 0 or s > n:
+                raise ValueError(f"invalid {label} counts: successes={s}, trials={n}")
 
         # ---- 1. hidden-set improvement with exact paired significance -------
         hc, hb = proposal.hidden_candidate, proposal.hidden_baseline

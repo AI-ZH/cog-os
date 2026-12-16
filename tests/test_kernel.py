@@ -1,3 +1,5 @@
+import pytest
+
 from cogos.events import EventPacket
 from cogos.gate import GateConfig, RegistrationGate, bootstrap_approval, build_proposal
 from cogos.kernel import CognitiveKernel, InterruptStack, SafetyEnvelope
@@ -82,3 +84,11 @@ def test_kernel_admit_requires_gate_and_logs():
     assert k.rollback_skill("s", reason="post-deploy regression")
     assert k.registry.active("s") is None
     assert k.ledger.verify()
+
+
+def test_kernel_clock_units_and_day_helper():
+    k = CognitiveKernel()
+    k.advance(86400.0)
+    assert k.day() == pytest.approx(1.0)
+    with pytest.raises(ValueError):
+        k.advance(-1.0)

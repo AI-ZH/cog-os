@@ -96,7 +96,18 @@
       "random": {
         "mean": 0.44011230188085115,
         "std": 0.09319184487818429
-      }
+      },
+      "optimal_exact": {
+        "mean": 0.7920095055083776,
+        "allocation": {
+          "video_gen": 0,
+          "translation": 0,
+          "grasp_tuning": 7,
+          "speech_asr": 2,
+          "visual_ocr": 16
+        }
+      },
+      "marginal_gap_to_optimal": 0.005361056830516464
     },
     "80": {
       "marginal": {
@@ -135,7 +146,18 @@
       "random": {
         "mean": 0.7605727047795879,
         "std": 0.10504054010528512
-      }
+      },
+      "optimal_exact": {
+        "mean": 1.1512169158633545,
+        "allocation": {
+          "video_gen": 0,
+          "translation": 0,
+          "grasp_tuning": 12,
+          "speech_asr": 14,
+          "visual_ocr": 23
+        }
+      },
+      "marginal_gap_to_optimal": 0.0
     },
     "160": {
       "marginal": {
@@ -174,7 +196,18 @@
       "random": {
         "mean": 1.1781516152434446,
         "std": 0.08149833667446829
-      }
+      },
+      "optimal_exact": {
+        "mean": 1.5278622081595663,
+        "allocation": {
+          "video_gen": 0,
+          "translation": 20,
+          "grasp_tuning": 19,
+          "speech_asr": 32,
+          "visual_ocr": 31
+        }
+      },
+      "marginal_gap_to_optimal": 0.0009609855693588631
     },
     "320": {
       "marginal": {
@@ -213,7 +246,18 @@
       "random": {
         "mean": 1.7091524756894945,
         "std": 0.05165269693030512
-      }
+      },
+      "optimal_exact": {
+        "mean": 1.8719850694320643,
+        "allocation": {
+          "video_gen": 4,
+          "translation": 75,
+          "grasp_tuning": 28,
+          "speech_asr": 54,
+          "visual_ocr": 41
+        }
+      },
+      "marginal_gap_to_optimal": 0.00024193179825826583
     }
   },
   "risky_skill_samples": 0,

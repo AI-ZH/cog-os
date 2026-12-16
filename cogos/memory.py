@@ -185,6 +185,8 @@ class ThreeSpeedModel:
     """Effective weight = frozen base + registered mid deltas + fast memory."""
 
     def __init__(self, base: SlowBase, fast: FastWeightMemory) -> None:
+        if fast.value_dim != 1:
+            raise ValueError("ThreeSpeedModel supports scalar (value_dim=1) projections only")
         self.base = base
         self.fast = fast
         self.deltas: List[MidSkillDelta] = []
@@ -198,7 +200,7 @@ class ThreeSpeedModel:
         for d in self.deltas:
             out = out + d.alpha * d.logits(X).reshape(-1)
         if include_fast:
-            out = out + self.fast.read_logits(X).reshape(-1)[: len(out)]
+            out = out + self.fast.read_logits(X).reshape(len(out))
         return out
 
     def predict(self, X: np.ndarray, include_fast: bool = True) -> np.ndarray:
@@ -212,5 +214,5 @@ class ThreeSpeedModel:
         for d in self.deltas:
             w = w + d.alpha * d.w
         if include_fast:
-            w = w + self.fast.W.reshape(-1)[: len(w)]
+            w = w + self.fast.W.reshape(len(w))
         return stable_hash(w)

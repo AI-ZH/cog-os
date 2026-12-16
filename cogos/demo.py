@@ -147,21 +147,33 @@ def run_demo(verbose: bool = True) -> Dict[str, Any]:
     say("\n== 5. Ledger integrity + TTL rollback ==")
     say(f"   ledger entries = {len(kernel.ledger.entries)}, hash-chain valid = {kernel.ledger.verify()}")
     kernel.advance(31 * 24 * 3600.0)  # 31 days later
-    day_now = kernel.clock / 86400.0
+    day_now = kernel.day()
     expired = kernel.registry.sweep_expired(day=day_now)
     say(f"   after TTL sweep (31 days), retired = {expired}; active = {kernel.registry.names()}")
     kernel.emit("ttl_sweep", {"retired": expired})
     say(f"   ledger still valid after rollback = {kernel.ledger.verify()}")
 
-    # A small calibration illustration for the metacognition note.
-    cal = ConfidenceCalibrator(n_bins=5)
-    raw_scores = [0.55, 0.6, 0.75, 0.8, 0.9, 0.95] * 10
-    raw_correct = [(s + 0.12 * ((i % 3) - 1)) >= 0.8 for i, s in enumerate(raw_scores)]
-    cal.fit(raw_scores, raw_correct)
-    ece_raw = expected_calibration_error(raw_scores, raw_correct, n_bins=5)
-    calibrated = [cal.transform(s) for s in raw_scores]
-    ece_cal = expected_calibration_error(calibrated, raw_correct, n_bins=5)
-    say(f"\n== 6. Metacognition: calibration on a tiny example — ECE {ece_raw:.3f} -> {ece_cal:.3f} after binning ==")
+    # A small calibration illustration for the metacognition note.  The calibrator
+    # is fit on 80 samples and evaluated on a disjoint 120-sample held-out split,
+    # so the ECE drop is not an in-sample artefact.
+    cal_rng = random.Random(11)
+
+    def _calibration_sample(n: int):
+        scores, correct = [], []
+        for _ in range(n):
+            s = cal_rng.uniform(0.55, 1.0)
+            p_true = 0.30 + 0.35 * s  # raw score is systematically overconfident
+            scores.append(s)
+            correct.append(cal_rng.random() < p_true)
+        return scores, correct
+
+    fit_scores, fit_correct = _calibration_sample(80)
+    test_scores, test_correct = _calibration_sample(120)
+    cal = ConfidenceCalibrator(n_bins=5).fit(fit_scores, fit_correct)
+    ece_raw = expected_calibration_error(test_scores, test_correct, n_bins=5)
+    calibrated = [cal.transform(s) for s in test_scores]
+    ece_cal = expected_calibration_error(calibrated, test_correct, n_bins=5)
+    say(f"\n== 6. Metacognition: held-out calibration (fit 80 / eval 120) — ECE {ece_raw:.3f} -> {ece_cal:.3f} ==")
 
     return {
         "frames": 600,
@@ -170,6 +182,8 @@ def run_demo(verbose: bool = True) -> Dict[str, Any]:
         "gate_approved": decision.approved,
         "ledger_valid": kernel.ledger.verify(),
         "retired": expired,
+        "ece_raw": ece_raw,
+        "ece_calibrated": ece_cal,
         "lines": lines,
     }
 

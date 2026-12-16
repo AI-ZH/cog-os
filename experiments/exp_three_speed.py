@@ -1,4 +1,4 @@
-"""T6 — Three-speed weights: zero-regression skill deltas + one-shot fast memory.
+"""T5 — Three-speed weights: zero-regression skill deltas + one-shot fast memory.
 
 Linear-head toy model (NumPy, CPU, ~2 seconds):
 * slow base w_base is fit on task A in a 16-dim subspace of R^32 and frozen;
@@ -25,6 +25,7 @@ from cogos.memory import (  # noqa: E402
     OrthogonalProtector,
     SlowBase,
     accuracy,
+    stable_hash,
 )
 from experiments._common import format_table, save_figure, save_json  # noqa: E402
 
@@ -88,9 +89,9 @@ def one_seed(seed: int) -> dict:
     fast_clean = float(np.mean(np.sign(fast.read_logits(keys_arr)).ravel() == vals_arr))
     noisy = keys_arr + 0.3 * rng.normal(size=keys_arr.shape)
     fast_noisy = float(np.mean(np.sign(fast.read_logits(noisy)).ravel() == vals_arr))
-    base_hash_before = hash(base.w.tobytes())
+    base_hash_before = stable_hash(base.w)
     _ = fast.read_logits(keys_arr)
-    base_unchanged = hash(base.w.tobytes()) == base_hash_before
+    base_unchanged = stable_hash(base.w) == base_hash_before
 
     return {
         "base_acc_A": base_acc_a,

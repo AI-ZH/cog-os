@@ -1,0 +1,35 @@
+{
+  "params": {
+    "ALPHA": 0.05,
+    "N_HIDDEN": 80,
+    "N_REG": 50,
+    "N_SHADOW": 90,
+    "P_BASE": 0.55,
+    "P_OLD": 0.8,
+    "N_TRIALS_NULL": 20000,
+    "N_TRIALS_GOOD": 4000,
+    "SEED": 20261217
+  },
+  "null_calibration": {
+    "trials": 20000,
+    "hidden_pass_rate": 0.03765,
+    "regression_pass_rate": 0.64715,
+    "shadow_pass_rate": 0.0518,
+    "full_approval_rate": 0.00135,
+    "full_approval_count": 27,
+    "alpha": 0.05,
+    "alpha_squared": 0.0025000000000000005,
+    "note": "Under H0 the two significant-win checks are independent; approval needs both, so the false-approval rate is O(alpha^2 * P(no regression)), well below the per-test level alpha."
+  },
+  "power_good_candidate": {
+    "trials": 4000,
+    "candidate_true_accuracy": 0.730278125,
+    "hidden_pass_rate": 0.937,
+    "shadow_pass_rate": 0.887,
+    "approval_rate": 0.832
+  },
+  "gate_evaluate_self_check": {
+    "trials": 200,
+    "approvals_via_gate_evaluate": 1
+  }
+}

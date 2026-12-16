@@ -75,3 +75,22 @@ def test_failure_attribution_and_option_creation():
     opts = options_from_failures(attributed, tau=10.0)
     assert len(opts) == 2 and opts[0].skill == "grasp"
     assert pytest.approx(sum(o.potential for o in opts)) == 1.0
+
+
+def test_optimal_allocation_dominates_greedy_and_is_feasible():
+    from cogos.curriculum import optimal_allocation
+
+    opts = [
+        LearningOption("fast_cheap", potential=0.5, tau=5.0, cost_per_sample=1.0),
+        LearningOption("slow_expensive", potential=0.9, tau=400.0, cost_per_sample=4.0),
+        LearningOption("medium", potential=0.4, tau=30.0, cost_per_sample=2.0),
+    ]
+    budget = 60
+    greedy_alloc = plan_budget(opts, budget, rule="marginal")
+    greedy_gain = total_gain(opts, greedy_alloc)
+    opt_gain, opt_alloc = optimal_allocation(opts, budget)
+    assert opt_gain >= greedy_gain - 1e-9
+    costs = {o.skill: o.cost_per_sample for o in opts}
+    used = sum(costs[k] * n for k, n in opt_alloc.items())
+    assert used <= budget + 1e-9
+    assert opt_gain == pytest.approx(total_gain(opts, opt_alloc))

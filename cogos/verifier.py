@@ -106,9 +106,11 @@ class EnsembleVerdict:
 
     @property
     def agreement(self) -> float:
+        """Fraction of judges that agree with the ensemble decision (1.0 = unanimous)."""
         if not self.votes:
             return 0.0
-        return sum(self.votes) / len(self.votes) if self.accepted else 1.0 - sum(self.votes) / len(self.votes)
+        yes = sum(self.votes) / len(self.votes)
+        return yes if self.accepted else 1.0 - yes
 
 
 class EnsembleVerifier:
@@ -247,8 +249,14 @@ class SplitConformal:
             raise ValueError("probs and labels must be non-empty and aligned")
         scores = sorted(1.0 - float(p[label]) for p, label in zip(probs, labels))
         n = len(scores)
-        rank = min(n, max(1, math.ceil((n + 1) * (1.0 - self.alpha))))
-        self.qhat = scores[rank - 1]
+        # Split-conformal quantile: the ceil((n+1)(1-alpha))-th smallest score.
+        # If that rank exceeds n (i.e. alpha < 1/(n+1)), the only valid threshold
+        # is +inf, which yields the full label set and the trivial coverage 1.
+        rank = math.ceil((n + 1) * (1.0 - self.alpha))
+        if rank > n:
+            self.qhat = float("inf")
+            return self.qhat
+        self.qhat = scores[max(0, rank - 1)]
         return self.qhat
 
     def prediction_set(self, probs: Sequence[float]) -> List[int]:

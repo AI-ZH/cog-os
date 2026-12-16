@@ -276,6 +276,30 @@ class SkillRegistry:
                 out.append(a)
         return out
 
+    def verify_integrity(self) -> bool:
+        """Recompute every stored artifact's content hash and compare with its registration record.
+
+        Catches in-memory tampering of a registered artifact after admission
+        (the gate approval hash still refers to the original content).
+        """
+        registered = {(r.name, r.version): r.content_hash for r in self.records if r.gate_approved}
+        seen = set()
+        for name, versions in self._versions.items():
+            for version, art in versions.items():
+                key = (name, version)
+                if key not in registered or registered[key] != art.content_hash():
+                    return False
+                seen.add(key)
+        return seen == set(registered)
+
+    def attach_handler(self, name: str, handler: Handler, version: Optional[str] = None) -> SkillArtifact:
+        """Attach a runtime callable to a stored artifact (handlers are not part of the content hash)."""
+        art = self.get(name, version)
+        if art is None:
+            raise KeyError(f"unknown skill {name!r} (version={version!r})")
+        art.handler = handler
+        return art
+
     def record_call(self, name: str, success: bool) -> None:
         art = self.active(name)
         if art is None:
@@ -287,3 +311,33 @@ class SkillRegistry:
 
     def __contains__(self, name: str) -> bool:
         return name in self._active
+
+    # ------------------------------------------------------------ persistence
+    def to_dict(self) -> Dict[str, Any]:
+        """Serialise the registry (artifacts, active map, retired map, records).  Handlers are excluded."""
+        return {
+            "artifacts": [art.to_dict() for versions in self._versions.values() for art in versions.values()],
+            "active": dict(self._active),
+            "retired": dict(self._retired),
+            "records": [asdict(r) for r in self.records],
+        }
+
+    @classmethod
+    def from_dict(cls, d: Dict[str, Any]) -> "SkillRegistry":
+        reg = cls()
+        for art_d in d.get("artifacts", []):
+            art = SkillArtifact.from_dict(art_d)
+            reg._versions.setdefault(art.name, {})[art.version] = art
+        reg._active = dict(d.get("active", {}))
+        reg._retired = dict(d.get("retired", {}))
+        reg.records = [RegistrationRecord(**r) for r in d.get("records", [])]
+        return reg
+
+    def save(self, path: str) -> None:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(self.to_dict(), f, ensure_ascii=False, indent=2)
+
+    @classmethod
+    def load(cls, path: str) -> "SkillRegistry":
+        with open(path, "r", encoding="utf-8") as f:
+            return cls.from_dict(json.load(f))

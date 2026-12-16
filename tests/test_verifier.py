@@ -89,3 +89,15 @@ def test_conformal_coverage_on_synthetic_multiclass():
     assert cov >= 0.86  # target >= 0.90 up to finite-sample fluctuation
     sc = SplitConformal(alpha=0.1).calibrate([p for p, _ in calib], [y for _, y in calib])
     assert sc is not None
+
+
+def test_split_conformal_small_calibration_returns_infinite_quantile():
+    # ceil((n+1)(1-alpha)) > n  =>  the only valid threshold is +inf (full label set).
+    cal = SplitConformal(alpha=0.01)
+    qhat = cal.calibrate([[0.7, 0.3], [0.6, 0.4]], [0, 1])
+    assert math.isinf(qhat)
+    assert cal.prediction_set([0.5, 0.5]) == [0, 1]
+    # normal regime: finite quantile
+    cal2 = SplitConformal(alpha=0.1)
+    q2 = cal2.calibrate([[0.9, 0.1]] * 50, [0] * 50)
+    assert math.isfinite(q2)

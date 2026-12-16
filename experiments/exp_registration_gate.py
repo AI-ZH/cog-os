@@ -1,4 +1,4 @@
-"""T2 — Does the registration gate keep bad skills out?
+"""T3 — Does the registration gate keep bad skills out?
 
 A stream of 200 candidate skills arrives over time.  Each candidate is one of:
 

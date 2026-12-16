@@ -96,3 +96,10 @@ def test_stable_hash_changes_with_weights():
     b[0] = 1.0
     assert stable_hash(a) == stable_hash(np.zeros(4))
     assert stable_hash(a) != stable_hash(b)
+
+
+def test_three_speed_rejects_multi_value_fast_memory():
+    rng = np.random.default_rng(0)
+    base = SlowBase(4).fit(rng.normal(size=(20, 4)), rng.choice([-1.0, 1.0], size=20), lam=0.5).freeze()
+    with pytest.raises(ValueError):
+        ThreeSpeedModel(base, FastWeightMemory(4, value_dim=2))

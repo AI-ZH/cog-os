@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT))
 MODULES = [
     "exp_phase_transition",
     "exp_registration_gate",
+    "exp_gate_calibration",
     "exp_router",
     "exp_event_compression",
     "exp_workspace_sched",
@@ -42,6 +43,13 @@ def headline(name: str, res: dict) -> str:
                 f"harmful {s['no_gate']['deployed_harmful_mean']:.1f}, unsafe {s['no_gate']['deployed_unsafe_mean']:.1f} | "
                 f"hidden_only: unsafe {s['hidden_only']['deployed_unsafe_mean']:.1f} | "
                 f"cogos_gate: final {s['cogos_gate']['final_capability_mean']:.3f}, harmful 0, unsafe 0")
+    if name == "exp_gate_calibration":
+        n = res["null_calibration"]
+        g = res["power_good_candidate"]
+        return (f"null candidates: per-test pass hidden {n['hidden_pass_rate']:.4f} / shadow {n['shadow_pass_rate']:.4f} (alpha=0.05); "
+                f"FULL false-approval rate {n['full_approval_rate']:.5f} <= alpha^2={n['alpha_squared']:.4f} "
+                f"({int(round(n['full_approval_rate'] * n['trials']))}/{n['trials']} trials); "
+                f"power on good candidate {g['approval_rate']:.3f}")
     if name == "exp_router":
         s = res["summary"]
         return ("utility: constrained {:.3f} (viol {:.3f}) vs greedy-conf {:.3f} (viol {:.3f}) vs greedy-EV {:.3f} (viol {:.3f})"
@@ -64,7 +72,10 @@ def headline(name: str, res: dict) -> str:
                         s["orth_acc_A_best"]["mean"], s["orth_acc_B_best"]["mean"], s["fast_oneshot_acc"]["mean"]))
     if name == "exp_curriculum":
         r = res["results_by_budget"]
-        return " | ".join(f"B={b}: marginal {r[b]['marginal']['mean']:.3f} vs uniform {r[b]['uniform']['mean']:.3f} vs random {r[b]['random']['mean']:.3f}" for b in ("40", "80", "160", "320"))
+        gaps = ", ".join(f"{b}:{r[b]['marginal_gap_to_optimal']:.4f}" for b in ("40", "80", "160", "320"))
+        return ("B=40: marginal {:.3f} vs uniform {:.3f} vs random {:.3f}; B=320: marginal {:.3f} vs optimal_exact {:.3f}; gaps(greedy-opt) [{}]"
+                .format(r["40"]["marginal"]["mean"], r["40"]["uniform"]["mean"], r["40"]["random"]["mean"],
+                        r["320"]["marginal"]["mean"], r["320"]["optimal_exact"]["mean"], gaps))
     return ""
 
 

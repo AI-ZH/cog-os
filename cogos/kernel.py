@@ -7,6 +7,10 @@ Responsibilities are deliberately thin and explicit:
 * GW  ``workspace``       -- bounded attention blackboard; events and goals write slots
 * GOV ``admit_skill``     -- a candidate becomes a skill only through the gate + ledger
 * INT ``InterruptStack``  -- goals can be suspended by higher-priority events and resumed
+
+Units: ``CognitiveKernel.clock`` is kept in **seconds** (the ledger timestamp
+unit), while skill TTLs are expressed in **days**; use :meth:`day` for anything
+that crosses into :class:`SkillRegistry` health bookkeeping.
 """
 
 from __future__ import annotations
@@ -108,8 +112,16 @@ class CognitiveKernel:
     def emit(self, kind: str, payload: Dict[str, Any]) -> None:
         self.ledger.append(kind, payload, ts=self.clock)
 
+    SECONDS_PER_DAY = 86400.0
+
     def advance(self, seconds: float) -> None:
+        if seconds < 0:
+            raise ValueError("time cannot move backwards")
         self.clock += float(seconds)
+
+    def day(self) -> float:
+        """Current kernel time expressed in days (for TTL / health bookkeeping)."""
+        return self.clock / self.SECONDS_PER_DAY
 
     # ------------------------------------------------------------ perception
     def ingest_event(self, packet: EventPacket, ttl: float = 60.0) -> bool:
@@ -184,7 +196,8 @@ class CognitiveKernel:
         decision = self.gate.evaluate(proposal, now=self.clock)
         self.emit("gate_decision", decision.to_dict())
         if decision.approved:
-            self.registry.register(artifact, decision)
+            # Expired artifacts must not be (re)admitted at the time of the decision.
+            self.registry.register(artifact, decision, day=self.day())
             self.emit("skill_registered", {
                 "name": artifact.name, "version": artifact.version,
                 "content_hash": artifact.content_hash(),
@@ -192,7 +205,7 @@ class CognitiveKernel:
         return decision
 
     def rollback_skill(self, name: str, reason: str = "regression") -> bool:
-        ok = self.registry.retire(name, reason=reason, day=self.clock)
+        ok = self.registry.retire(name, reason=reason, day=self.day())
         if ok:
             self.emit("rollback", {"name": name, "reason": reason})
         return ok

@@ -106,6 +106,60 @@ def plan_budget(
     return alloc
 
 
+def optimal_allocation(
+    options: Sequence[LearningOption],
+    budget: float,
+    max_risk: float = 1.0,
+    scale: int = 10,
+) -> Tuple[float, Dict[str, int]]:
+    """Exact optimum of the (separable, concave, integer) budget allocation by dynamic programming.
+
+    Costs are discretised to ``1/scale`` budget units.  Returns ``(best_gain, allocation)``.
+    Used as an oracle to quantify how far the greedy marginal-gain-per-cost rule is
+    from optimal on the instance in ``experiments/exp_curriculum.py``.
+    """
+    if scale < 1:
+        raise ValueError("scale must be >= 1")
+    admissible = [o for o in options if o.risk <= max_risk]
+    if not admissible:
+        return 0.0, {}
+    units = [int(round(o.cost_per_sample * scale)) for o in admissible]
+    if any(u <= 0 for u in units):
+        raise ValueError("cost_per_sample must be at least 1/scale")
+    total_units = int(math.floor(budget * scale + 1e-9))
+    neg_inf = float("-inf")
+    dp = [0.0] + [neg_inf] * total_units
+    tables: List[List[int]] = []
+    for o, c in zip(admissible, units):
+        nmax = total_units // c
+        gains = [o.gain(n) for n in range(nmax + 1)]
+        new = [neg_inf] * (total_units + 1)
+        best_n = [0] * (total_units + 1)
+        for b in range(total_units + 1):
+            best_val = neg_inf
+            bn = 0
+            for n in range(b // c + 1):
+                prev = dp[b - n * c]
+                if prev == neg_inf:
+                    continue
+                val = prev + gains[n]
+                if val > best_val:
+                    best_val = val
+                    bn = n
+            new[b] = best_val
+            best_n[b] = bn
+        tables.append(best_n)
+        dp = new
+    best_b = max(range(total_units + 1), key=lambda b: dp[b])
+    alloc: Dict[str, int] = {}
+    b = best_b
+    for idx in range(len(admissible) - 1, -1, -1):
+        n = tables[idx][b]
+        alloc[admissible[idx].skill] = n
+        b -= n * units[idx]
+    return float(dp[best_b]), alloc
+
+
 def total_gain(options: Sequence[LearningOption], allocation: Dict[str, int]) -> float:
     """Sum of curve values at the allocated sample counts."""
     out = 0.0
