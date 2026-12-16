@@ -30,6 +30,7 @@ Audit release: fixes found by an internal review of theoretical rigor, practical
 
 - `docs/propositions.md`: T1 states its three assumptions and absorbing boundaries; §11 gives the joint-verifier threshold \(q^*_{\text{joint}}=b_{\text{joint}}/(a_{\text{joint}}+b_{\text{joint}})\); T3 corrected from "≤ α" to "≈ α²" with measured calibration table; T5 states the zero-interference condition (all old-task runtime inputs in the protected row space); T6 documents the deadline-miss simulation convention; T7 rewritten with the DP oracle.
 - `docs/feasibility-report.md`, `README.md`: numbers synced; new section 5.7 for gate calibration; test/experiment counts updated; `pyproject.toml` gains project URLs.
+- All outward-facing docs made self-contained: the project goal (fully offline-capable, online-optional self-learning super-agent for robots and other agents) is stated directly in README §1; references to an inaccessible external discussion replaced with "早期方案" / "项目早期调研整理".
 
 ## [0.1.0] — 2026-12-16
 

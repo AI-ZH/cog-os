@@ -7,6 +7,10 @@
 
 > English summary. The full documentation is currently written in Chinese: see [README.md](README.md), [docs/architecture.md](docs/architecture.md) and [docs/propositions.md](docs/propositions.md).
 
+## Goal
+
+Build a super-agent that can run **fully offline** (with optional online learning): without network access it acquires new knowledge and skills from its own perceptual inputs, actions, internal deliberation and accumulated experience; with network access it exchanges only audited skill increments and rule parameters. It is intended as a cognitive kernel for embodied robots and as a runtime substrate for other super-agents.
+
 ## TL;DR
 
 An offline agent can only keep improving without external signals if three preconditions hold: (1) it has a verifier whose precision can be measured, (2) every learned skill must pass a statistically controlled registration gate, and (3) every decision is recorded in a tamper-evident ledger. Everything else — architecture, routing, three-speed weights, offline "dream" training, curriculum — is built around and subordinated to these three.
