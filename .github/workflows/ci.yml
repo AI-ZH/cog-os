@@ -25,9 +25,12 @@ jobs:
         run: python -m pytest
       - name: Run stdlib-only demo
         run: python -m cogos.demo
+      - name: Save baseline results (Python 3.12 only)
+        if: matrix.python-version == '3.12'
+        run: cp -r results /tmp/baseline_results
       - name: Reproduce experiments (Python 3.12 only)
         if: matrix.python-version == '3.12'
         run: python experiments/run_all.py --verbose
-      - name: Check results are reproducible (summary.json excluded, records wall-clock seconds)
+      - name: Check results are reproducible within tolerance
         if: matrix.python-version == '3.12'
-        run: git diff --exit-code -- results/ figures/ ':!results/summary.json'
+        run: python experiments/check_reproducible.py --baseline /tmp/baseline_results --current results

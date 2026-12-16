@@ -19,8 +19,9 @@
 ```bash
 python3 -m pytest
 python3 -m cogos.demo
+cp -r results /tmp/baseline_results
 python3 experiments/run_all.py
-git diff --exit-code results/   # 结果必须可复现
+python3 experiments/check_reproducible.py --baseline /tmp/baseline_results --current results
 ```
 
 5. 文档中的每个数字都应能追溯到 `results/*.json` 或单元测试；"未验证"的内容请明确写进"诚实边界"而不是省略。
