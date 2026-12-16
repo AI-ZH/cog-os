@@ -28,6 +28,6 @@ jobs:
       - name: Reproduce experiments (Python 3.12 only)
         if: matrix.python-version == '3.12'
         run: python experiments/run_all.py --verbose
-      - name: Check results are reproducible
+      - name: Check results are reproducible (summary.json excluded: it records wall-clock seconds)
         if: matrix.python-version == '3.12'
-        run: git diff --exit-code -- results/ figures/
+        run: git diff --exit-code -- results/ figures/ ':!results/summary.json'
